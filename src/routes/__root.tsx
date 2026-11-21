@@ -4,30 +4,40 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+
+import { IntroSplash } from "@/components/site/IntroSplash";
+import { PageTransition } from "@/components/site/PageTransition";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { THEME_SCRIPT } from "@/components/site/ThemeToggle";
+import { BracketMark } from "@/components/site/BracketMark";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-[70vh] items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+        <BracketMark className="mx-auto h-12 text-foreground" title="" />
+        <h1 className="mt-6 font-display text-7xl font-extrabold tracking-tight text-foreground">
+          404
+        </h1>
+        <p className="mt-2 font-mono text-sm text-muted-foreground">
+          $ cd this-page → <span className="text-g-red-ink">No such file or directory</span>
         </p>
+        <p className="hand mt-3 text-2xl">Garuda looked everywhere. It isn't here.</p>
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full border-2 border-ink bg-primary px-5 py-2 text-sm font-bold text-primary-foreground shadow-[var(--shadow-hard-sm)] transition-transform hover:-translate-y-0.5"
           >
-            Go home
+            Take me home
           </Link>
         </div>
       </div>
@@ -81,21 +91,34 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "GDG on Campus RVCE" },
+      {
+        name: "description",
+        content:
+          "GDG on Campus RV College of Engineering, Bengaluru: a student developer community.",
+      },
+      { name: "author", content: "GDG on Campus RVCE" },
+      { property: "og:title", content: "GDG on Campus RVCE" },
+      {
+        property: "og:description",
+        content: "Student developer community at RV College of Engineering, Bengaluru.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "theme-color", content: "#fbf8f1" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500..700&family=JetBrains+Mono:wght@400..700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -106,8 +129,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
@@ -120,11 +144,24 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (st) => st.location.pathname });
+  const first = useRef(pathname);
+  const navigated = useRef(false);
+  if (pathname !== first.current) navigated.current = true;
 
   return (
     <QueryClientProvider client={queryClient}>
+      <IntroSplash />
+      <SiteHeader />
+      <PageTransition />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <main
+        id="main"
+        key={pathname}
+        className={navigated.current ? "animate-[page-enter_0.5s_ease_0.42s_both]" : undefined}
+      >
+        <Outlet />
+      </main>
     </QueryClientProvider>
   );
 }

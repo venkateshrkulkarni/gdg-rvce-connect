@@ -14,4 +14,11 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the Events, event detail and Team pages", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/events").at(-1)?.routeId).toBe("/events/");
+    expect(router.matchRoutes("/events/winter-code-sprint").at(-1)?.routeId).toBe("/events/$slug");
+    expect(router.matchRoutes("/team").at(-1)?.routeId).toBe("/team");
+  });
 });
