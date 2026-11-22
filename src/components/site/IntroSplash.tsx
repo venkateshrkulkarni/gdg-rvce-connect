@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { GDG_LOGO_SRC } from "./GdgLogo";
 
 const KEY = "gdg-rvce-intro";
 
@@ -166,7 +167,7 @@ export function IntroSplash() {
           {/* At the snap, the drawn brackets hand over to the official GDG logo file */}
           <image
             className="intro-logo"
-            href="/brand/gdg-logo.png"
+            href={GDG_LOGO_SRC}
             x="-170"
             y="-94"
             width="340"
