@@ -56,7 +56,7 @@ export function GarudaFooter({
         {/* Garuda + speech bubble */}
         <div
           ref={ref}
-          className="relative -mt-24 flex items-end justify-center md:-mt-32 md:justify-start"
+          className="relative -mt-52 flex flex-col-reverse items-center md:-mt-32 md:flex-row md:items-end md:justify-start"
         >
           <img
             src={img.src}
@@ -73,13 +73,13 @@ export function GarudaFooter({
           />
           <div
             className={cn(
-              "absolute right-1 top-0 z-20 w-44 -translate-y-6 md:right-auto rounded-2xl border-2 border-ink bg-paper p-3 shadow-[var(--shadow-hard)] transition-all delay-500 duration-500 md:left-[68%] md:w-56",
+              "relative z-20 mb-5 w-60 max-w-[85vw] rounded-2xl border-2 border-ink bg-paper p-3 shadow-[var(--shadow-hard)] transition-all delay-500 duration-500 md:absolute md:left-[68%] md:top-0 md:mb-0 md:w-56 md:-translate-y-6",
               seen ? "scale-100 opacity-100" : "scale-75 opacity-0",
             )}
           >
             <p className="hand text-xl leading-tight md:text-2xl">{says}</p>
             <span
-              className="absolute -bottom-3 left-6 h-5 w-5 rotate-45 border-b-2 border-r-2 border-ink bg-paper"
+              className="absolute -bottom-3 left-1/2 -ml-2.5 h-5 w-5 rotate-45 md:left-6 md:ml-0 border-b-2 border-r-2 border-ink bg-paper"
               aria-hidden="true"
             />
           </div>
