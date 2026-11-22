@@ -121,12 +121,9 @@
   --shadow-hard: 4px 4px 0 0 var(--shadow-color);
   --shadow-hard-sm: 2px 2px 0 0 var(--shadow-color);
   --shadow-hard-lg: 7px 7px 0 0 var(--shadow-color);
-  /* Aurora sky (Google-colour aurora: green + blue lead, yellow + red fringe) */
-  --aurora-1: oklch(0.84 0.13 152 / 0.7);
-  --aurora-2: oklch(0.8 0.11 252 / 0.6);
-  --aurora-3: oklch(0.9 0.12 92 / 0.55);
-  --aurora-4: oklch(0.84 0.1 25 / 0.4);
-  --aurora-blur: 48px;
+  /* Aurora sky: one ribbon per Google colour, all at the same strength */
+  --aurora-strength: 28%;
+  --glyph-opacity: 0.34;
   --aurora-stars: none;
   --paper-texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
@@ -165,10 +162,8 @@
   --input: oklch(0.955 0.007 268.5 / 0.85);
   --ring: var(--g-yellow);
   --paper-texture: none;
-  --aurora-1: oklch(0.62 0.16 152 / 0.42);
-  --aurora-2: oklch(0.55 0.16 258 / 0.42);
-  --aurora-3: oklch(0.72 0.13 92 / 0.16);
-  --aurora-4: oklch(0.58 0.15 25 / 0.18);
+  --aurora-strength: 30%;
+  --glyph-opacity: 0.45;
   --aurora-stars: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' fill='white'><circle cx='40' cy='60' r='1' fill-opacity='0.7'/><circle cx='190' cy='25' r='0.8' fill-opacity='0.5'/><circle cx='330' cy='110' r='1.2' fill-opacity='0.6'/><circle cx='470' cy='40' r='0.9' fill-opacity='0.55'/><circle cx='560' cy='200' r='0.8' fill-opacity='0.4'/><circle cx='120' cy='250' r='1.1' fill-opacity='0.35'/><circle cx='300' cy='330' r='0.8' fill-opacity='0.3'/><circle cx='30' cy='430' r='0.9' fill-opacity='0.3'/><circle cx='420' cy='470' r='1' fill-opacity='0.35'/><circle cx='250' cy='540' r='0.8' fill-opacity='0.3'/><circle cx='540' cy='380' r='1.2' fill-opacity='0.45'/><circle cx='150' cy='580' r='0.8' fill-opacity='0.25'/></svg>");
 }
 
@@ -186,39 +181,6 @@
     font-family: var(--font-sans);
     font-feature-settings: "ss01";
     -webkit-font-smoothing: antialiased;
-  }
-  /* Aurora sky: fixed, behind all content, never intercepts input */
-  body::before,
-  body::after {
-    content: "";
-    position: fixed;
-    z-index: -1;
-    pointer-events: none;
-  }
-  body::before {
-    inset: -15% -10% 0;
-    background:
-      radial-gradient(55% 32% at 18% 12%, var(--aurora-1), transparent 70%),
-      radial-gradient(48% 28% at 72% 6%, var(--aurora-2), transparent 70%),
-      radial-gradient(38% 30% at 50% 34%, var(--aurora-1), transparent 72%),
-      radial-gradient(34% 22% at 88% 30%, var(--aurora-3), transparent 70%),
-      radial-gradient(30% 24% at 8% 48%, var(--aurora-4), transparent 70%),
-      radial-gradient(45% 26% at 40% 78%, var(--aurora-2), transparent 72%),
-      radial-gradient(30% 20% at 85% 72%, var(--aurora-3), transparent 70%);
-    filter: blur(var(--aurora-blur));
-    /* curtain folds: vertical streaks give the ribbons an aurora drape */
-    mask-image: repeating-linear-gradient(100deg, #000 0 4%, rgb(0 0 0 / 0.55) 6%, #000 9%);
-    transform-origin: 50% 0;
-    animation: aurora-drift 38s ease-in-out infinite alternate;
-  }
-  body::after {
-    inset: 0;
-    background-image:
-      var(--aurora-stars),
-      var(--paper-texture),
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 600px 600px, 160px 160px, 28px 28px, 28px 28px;
   }
   :focus-visible {
     outline: 3px solid var(--ring);
@@ -384,12 +346,82 @@ html[data-intro="seen"] .intro-splash { display: none; }
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-8px) rotate(1.5deg); }
 }
-@keyframes aurora-drift {
-  0% { transform: translate3d(0, 0, 0) skewX(0deg) scaleY(1); }
-  50% { transform: translate3d(-3%, 2%, 0) skewX(-4deg) scaleY(1.06); }
-  100% { transform: translate3d(3%, -1%, 0) skewX(3deg) scaleY(0.97); }
+/* ---------- Sky backdrop (aurora + stars + floating code glyphs) ---------- */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sky-aurora {
+  position: absolute;
+  inset: -10%;
+  /* curtain folds give the ribbons an aurora drape; the folds sway slowly */
+  mask-image: repeating-linear-gradient(100deg, #000 0 4%, rgb(0 0 0 / 0.5) 6.5%, #000 9%);
+  mask-size: 140% 100%;
+  animation: aurora-curtain 14s ease-in-out infinite alternate;
+}
+.sky-ribbon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72vmax;
+  height: 40vmax;
+  margin: -20vmax 0 0 -36vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--ribbon) var(--aurora-strength), transparent), transparent);
+  will-change: transform;
+  animation: var(--path) var(--dur) ease-in-out infinite;
+}
+.sky-ribbon:nth-child(1) { --ribbon: var(--g-blue); --path: ribbon-a; --dur: 26s; }
+.sky-ribbon:nth-child(2) { --ribbon: var(--g-red); --path: ribbon-b; --dur: 29s; }
+.sky-ribbon:nth-child(3) { --ribbon: var(--g-yellow); --path: ribbon-c; --dur: 31s; }
+.sky-ribbon:nth-child(4) { --ribbon: var(--g-green); --path: ribbon-d; --dur: 27s; }
+.dark .sky-ribbon { mix-blend-mode: screen; }
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  background-image: var(--aurora-stars), var(--paper-texture);
+  background-size: 600px 600px, 160px 160px;
+}
+.sky-glyph {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: var(--glyph-opacity);
+  will-change: transform;
+}
+/* each ribbon tours all four quadrants, so every colour gets equal sky over time */
+@keyframes ribbon-a {
+  0%, 100% { transform: translate(-28vw, -24vh) rotate(-12deg) scale(1); }
+  25% { transform: translate(26vw, -20vh) rotate(8deg) scale(1.12); }
+  50% { transform: translate(24vw, 26vh) rotate(-6deg) scale(0.95); }
+  75% { transform: translate(-24vw, 22vh) rotate(10deg) scale(1.08); }
+}
+@keyframes ribbon-b {
+  0%, 100% { transform: translate(28vw, -22vh) rotate(10deg) scale(1.05); }
+  25% { transform: translate(24vw, 26vh) rotate(-8deg) scale(0.95); }
+  50% { transform: translate(-26vw, 22vh) rotate(12deg) scale(1.1); }
+  75% { transform: translate(-24vw, -24vh) rotate(-10deg) scale(1); }
+}
+@keyframes ribbon-c {
+  0%, 100% { transform: translate(26vw, 24vh) rotate(-8deg) scale(1); }
+  25% { transform: translate(-24vw, 24vh) rotate(12deg) scale(1.1); }
+  50% { transform: translate(-26vw, -22vh) rotate(-10deg) scale(1.02); }
+  75% { transform: translate(24vw, -24vh) rotate(6deg) scale(0.94); }
+}
+@keyframes ribbon-d {
+  0%, 100% { transform: translate(-26vw, 24vh) rotate(8deg) scale(1.08); }
+  25% { transform: translate(-26vw, -22vh) rotate(-12deg) scale(1); }
+  50% { transform: translate(26vw, -24vh) rotate(10deg) scale(0.96); }
+  75% { transform: translate(24vw, 24vh) rotate(-6deg) scale(1.1); }
+}
+@keyframes aurora-curtain {
+  from { mask-position: 0% 0; transform: skewX(-3deg); }
+  to { mask-position: 100% 0; transform: skewX(3deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  body::before { animation: none; }
+  .sky-aurora, .sky-ribbon { animation: none !important; }
 }
 @keyframes page-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }

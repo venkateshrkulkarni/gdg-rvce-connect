@@ -37,4 +37,4 @@ use the editor.
 - Each page sets `data-page` on its wrapper to pick its Google accent colour (`--page*` tokens); keep page colours in `src/lib/brand.ts` + `styles.css`.
 - Never use third-party company logos (e.g. GitHub/LinkedIn icons); use neutral icons, per challenge rules.
 - Dates are rendered from `YYYY-MM-DD` strings via `dateParts()` and countdowns render client-only, to avoid SSR/browser timezone hydration mismatches.
-- The page background (aurora sky, grid, paper texture, stars) is painted only by fixed `body::before`/`body::after` layers in `styles.css`, driven by `--aurora-*` tokens per theme; keep text on cards or check AA contrast against the brightest aurora patch, and keep the drift animation off under reduced motion.
+- The page backdrop (four-colour aurora, stars, floating code glyphs) lives only in `SkyBackdrop.tsx` (fixed, z -1, aria-hidden) with styles/tokens in `styles.css` and bounce physics in `src/lib/glyph-physics.ts`; glyphs mount client-only (random positions), keep text AA against the brightest aurora patch, and freeze all motion under reduced motion.

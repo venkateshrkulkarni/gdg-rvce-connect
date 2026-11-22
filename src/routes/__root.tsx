@@ -14,6 +14,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { IntroSplash } from "@/components/site/IntroSplash";
 import { PageTransition } from "@/components/site/PageTransition";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { SkyBackdrop } from "@/components/site/SkyBackdrop";
 import { THEME_SCRIPT } from "@/components/site/ThemeToggle";
 import { BracketMark } from "@/components/site/BracketMark";
 
@@ -151,6 +152,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <SkyBackdrop />
       <IntroSplash />
       <SiteHeader />
       <PageTransition />
