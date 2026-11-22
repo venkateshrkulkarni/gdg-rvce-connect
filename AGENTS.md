@@ -33,7 +33,7 @@ use the editor.
 
 - All content is static mock data in `src/lib/site-data.ts`; no backend, because the challenge forbids one and bans tracking/RSVP counters.
 - Mascot images live as real files in `public/mascot/`, not CDN asset pointers, so the public GitHub repo deploys standalone on Vercel or any host.
-- The brand mark is the placeholder bracket motif in `BracketMark.tsx`; swap in the official GDG logo file there only, because the brief forbids redrawing the logo.
+- The official GDG logo is the supplied file `public/brand/gdg-logo.png` (background removed only), shown everywhere via `GdgLogo.tsx`; never redraw, recolour or re-generate it, because the brief forbids altering the logo.
 - Each page sets `data-page` on its wrapper to pick its Google accent colour (`--page*` tokens); keep page colours in `src/lib/brand.ts` + `styles.css`.
 - Never use third-party company logos (e.g. GitHub/LinkedIn icons); use neutral icons, per challenge rules.
 - Dates are rendered from `YYYY-MM-DD` strings via `dateParts()` and countdowns render client-only, to avoid SSR/browser timezone hydration mismatches.

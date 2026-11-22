@@ -8,7 +8,7 @@ Entry for **Interface Unlocked**, the GDG RVCE UI design challenge. It covers th
 
 **Concept: Sketch → Ship.** Every project at GDG starts as a rough idea and ends as something you ship. The site tells that story:
 
-- **Intro:** two code brackets are sketched in pencil, coloured in with crayon, then "digitised". They speed up as they move towards each other and lock around four Google-coloured dots. Then **GDG**, **RVCE** and the tagline appear. It plays once per session, has a skip button (or press Esc), and is turned off for anyone who prefers reduced motion.
+- **Intro:** two code brackets are sketched in pencil, coloured in with crayon, then "digitised". They speed up as they move towards each other and lock together, handing over to the official GDG logo. Then **GDG**, **RVCE** and the tagline appear. It plays once per session, has a skip button (or press Esc), and is turned off for anyone who prefers reduced motion.
 - **Themes:** the light theme is a graph-paper sketchbook and the dark theme is a night blueprint. Both use the same tokens.
 - **Sketch → digital interactions:** past event tickets start as dashed pencil sketches and fill in with colour when you hover them. Team avatars start as pencil outlines and colour in when you hover or tab to them.
 - **Page tops:** each page opens with a live terminal prompt (`$ ls --upcoming --past`), a big title with a hand-drawn underline, and a scrolling ticker.
@@ -20,7 +20,7 @@ Entry for **Interface Unlocked**, the GDG RVCE UI design challenge. It covers th
 **Type.** Bricolage Grotesque for headings and body text, Caveat for handwritten notes, JetBrains Mono for the code details.
 
 **How it follows the GDG brand guidelines**
-- It uses a placeholder bracket motif (`src/components/site/BracketMark.tsx`) rather than redrawing the official GDG logo. The official file can replace it in that one component.
+- It uses the official GDG logo file supplied by the organisers (`public/brand/gdg-logo.png`, background removed only) through one component, `src/components/site/GdgLogo.tsx`. The logo is never redrawn or recoloured.
 - The chapter's official name is used throughout, along with its own tagline.
 - There are no other companies' logos. Social links use neutral icons.
 - There is no analytics, RSVP counter, attendee list, comments or chat.

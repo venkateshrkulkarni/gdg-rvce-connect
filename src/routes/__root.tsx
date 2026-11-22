@@ -16,7 +16,7 @@ import { PageTransition } from "@/components/site/PageTransition";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SkyBackdrop } from "@/components/site/SkyBackdrop";
 import { THEME_SCRIPT } from "@/components/site/ThemeToggle";
-import { BracketMark } from "@/components/site/BracketMark";
+import { GdgLogo } from "@/components/site/GdgLogo";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -25,7 +25,7 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-[70vh] items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <BracketMark className="mx-auto h-12 text-foreground" title="" />
+        <GdgLogo className="mx-auto h-14" title="" />
         <h1 className="mt-6 font-display text-7xl font-extrabold tracking-tight text-foreground">
           404
         </h1>
@@ -119,7 +119,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,

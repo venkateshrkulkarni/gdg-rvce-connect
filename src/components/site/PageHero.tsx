@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { COLOR, PAGES, type PageKey } from "@/lib/brand";
 import { cn } from "@/lib/utils";
-import { BracketMark } from "./BracketMark";
+import { GdgLogo } from "./GdgLogo";
 import { FloatingDoodles, HandArrow } from "./Doodles";
 
 /** The "creative top" every page shares: a live terminal prompt + page title + ticker. */
@@ -19,7 +19,7 @@ export function TerminalBar({ page, cmd }: { page: PageKey; cmd?: string | undef
       >
         <Icon className="h-3.5 w-3.5" strokeWidth={2.6} aria-hidden="true" />
       </span>
-      <BracketMark className="hidden h-4 shrink-0 sm:block" title="" />
+      <GdgLogo className="hidden h-4 shrink-0 sm:block" title="" />
       <span className="hidden shrink-0 text-muted-foreground sm:inline">{def.dir}</span>
       <span className={cn("shrink-0 font-bold", COLOR[def.color].ink)}>$</span>
       <span className="min-w-0 truncate">

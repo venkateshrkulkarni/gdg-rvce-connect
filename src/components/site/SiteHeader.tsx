@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { COLOR, NAV } from "@/lib/brand";
 import { CHAPTER } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
-import { BracketMark } from "./BracketMark";
+import { GdgLogo } from "./GdgLogo";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
@@ -22,7 +22,7 @@ export function SiteHeader() {
             className="group flex items-center gap-2.5"
             aria-label={`${CHAPTER.short} home`}
           >
-            <BracketMark className="h-7 transition-transform group-hover:scale-105" />
+            <GdgLogo className="h-7 transition-transform group-hover:scale-105" title="" />
             <span className="leading-tight">
               <span className="block font-display text-[15px] font-extrabold tracking-tight">
                 GDG on Campus

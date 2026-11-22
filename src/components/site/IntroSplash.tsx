@@ -5,8 +5,8 @@ const KEY = "gdg-rvce-intro";
 /**
  * Opening story: two code brackets are sketched in pencil, coloured in with
  * crayon, then "digitised" while they rush (faster and faster) towards each
- * other. They lock together around four Google-coloured dots, then the chapter
- * name and tagline appear. Plays once per browser session, skippable, and is
+ * other. As they lock together they become the official GDG logo, then the
+ * chapter name and tagline appear. Plays once per browser session, skippable, and is
  * hidden entirely for people who prefer reduced motion.
  */
 export function IntroSplash() {
@@ -152,32 +152,26 @@ export function IntroSplash() {
                   strokeLinecap="round"
                   strokeWidth="26"
                 >
-                  <path d={p.top} stroke={side === 0 ? "var(--g-blue)" : "var(--g-yellow)"} />
-                  <path d={p.bottom} stroke={side === 0 ? "var(--g-red)" : "var(--g-green)"} />
+                  <path d={p.top} stroke={side === 0 ? "var(--g-red)" : "var(--g-green)"} />
+                  <path d={p.bottom} stroke={side === 0 ? "var(--g-blue)" : "var(--g-yellow)"} />
                 </g>
                 <g className="intro-digital" fill="none" strokeLinecap="round" strokeWidth="26">
-                  <path d={p.top} stroke={side === 0 ? "var(--g-blue)" : "var(--g-yellow)"} />
-                  <path d={p.bottom} stroke={side === 0 ? "var(--g-red)" : "var(--g-green)"} />
+                  <path d={p.top} stroke={side === 0 ? "var(--g-red)" : "var(--g-green)"} />
+                  <path d={p.bottom} stroke={side === 0 ? "var(--g-blue)" : "var(--g-yellow)"} />
                 </g>
               </g>
             ))}
-            {[
-              { x: -54, c: "var(--g-blue)", d: "3.6s" },
-              { x: -18, c: "var(--g-red)", d: "3.7s" },
-              { x: 18, c: "var(--g-yellow)", d: "3.8s" },
-              { x: 54, c: "var(--g-green)", d: "3.9s" },
-            ].map((dot) => (
-              <circle
-                key={dot.x}
-                className="intro-dot"
-                cx={dot.x}
-                cy="0"
-                r="12"
-                fill={dot.c}
-                style={{ animationDelay: dot.d }}
-              />
-            ))}
           </g>
+
+          {/* At the snap, the drawn brackets hand over to the official GDG logo file */}
+          <image
+            className="intro-logo"
+            href="/brand/gdg-logo.png"
+            x="-170"
+            y="-94"
+            width="340"
+            height="188"
+          />
         </svg>
 
         <div className="intro-words -mt-6 flex flex-col items-center text-center md:-mt-10">

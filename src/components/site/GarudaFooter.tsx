@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { COLOR, NAV, PAGES, type PageKey } from "@/lib/brand";
 import { CHAPTER, COMMUNITY_LINKS } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
-import { BracketMark } from "./BracketMark";
+import { GdgLogo } from "./GdgLogo";
 
 const POSES: Record<PageKey, { src: string; alt: string }> = {
   home: {
@@ -144,7 +144,7 @@ export function GarudaFooter({
             </ul>
           </div>
           <div>
-            <BracketMark className="h-6 text-foreground" />
+            <GdgLogo className="h-9" />
             <p className="mt-3 text-sm text-muted-foreground">
               {CHAPTER.name}, {CHAPTER.city}.
             </p>
